@@ -85,10 +85,6 @@ $config = new Config('myproject', dirname(__DIR__), [
     ],
 ]);
 
-$config->webComponent('request', [
-    'cookieValidationKey' => 'skldfj23094r8s0dfjlsdfj23lerjhlsdfu3',
-]);
-
 /************ LOCAL ************/
 
 $config->env(Config::ENV_LOCAL, function (Config $config) {
@@ -148,8 +144,15 @@ example content of `env.php`:
 ```php
 $config = require 'config.php'; 
 
+$config->webComponent('request', [
+    'enableCookieValidation' => true,
+    'cookieValidationKey' => '<replace with the private site key>',
+]);
+
 return $config->toArray(\luya\Config::ENV_PROD);
 ```
+
+Generate one private key per installation and environment before serving the first request. Use at least 32 random bytes encoded as text. Put the value in the untracked `configs/env.php` before the final `toArray()` call. Share it only among this installation’s web servers. If you copied an earlier example value, replace it now. Published examples cannot protect cookies.
 
 ## Console and Web
 
@@ -157,7 +160,7 @@ Since the introduction of <class name="luya\Config" /> it's possible to set comp
 
 ```php
 $config->webComponent('request', [
-    'cookieValidationKey' => 'XYZ',
+    'cookieValidationKey' => '<replace with the private site key>',
 ]);
 ```
 
@@ -176,7 +179,7 @@ $config->component('request', [
     'isConsoleRequest' => false,
 ]);
 $config->webComponent('request', [
-    'cookieValidationKey' => 'XYZ',
+    'cookieValidationKey' => '<replace with the private site key>',
 ]);
 $config->consoleComponent('request', [
     'params' => ['foo' => 'bar'],
@@ -189,7 +192,7 @@ Depending on console or web request would resolve:
 // on web runtime:
 'request' => [
     'isConsoleRequest' => false,
-    'cookieValidationKey' => 'XYZ',
+    'cookieValidationKey' => '<replace with the private site key>',
 ];
 // while on console runtime:
 'request' => [
