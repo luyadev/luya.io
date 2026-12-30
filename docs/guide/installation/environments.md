@@ -48,6 +48,10 @@ $config->component('db', [
 There is also a more readable annotation with closures:
 
 ```php
+$config->component('cache', [
+    'class' => 'yii\caching\FileCache'
+]);
+
 $config->env(Config::ENV_LOCAL, function(Config $config) {
     $config->callback(function() {
         define('YII_DEBUG', true);
@@ -76,9 +80,6 @@ $config->env(Config::ENV_PROD, function(Config $config) {
         'password' => '',
         'enableSchemaCache' => true,
         'schemaCacheDuration' => 0,
-    ]);
-    $config->component('cache', [
-        'class' => 'yii\caching\FileCache'
     ]);
     $config->application([
         'ensureSecureConnection' => true, // https://luya.io/guide/app/security

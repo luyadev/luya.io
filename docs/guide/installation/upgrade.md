@@ -8,8 +8,8 @@ Change the LUYA versions for each modules and LUYA itself in your `composer.json
 
 ```json
 "require": {
-    "luyadev/luya-module-cms" : "^4.0",
-    "luyadev/luya-module-admin" : "^4.0"
+    "luyadev/luya-module-cms" : "^5.1",
+    "luyadev/luya-module-admin" : "^6.0"
 }
 ```
 

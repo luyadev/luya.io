@@ -159,13 +159,3 @@ use yii\helpers\Html;
 </html>
 <?php $this->endPage() ?>
 ```
-
-## Using core kickstarter project
-
-There is a Composer package to start a LUYA core application project very quickly by using the `composer create-project` command.
-
-```
-composer create-project luyadev/luya-kickstarter-core:^1.0@dev
-```
-
-This will generate a folder `luya-kickstarter-core` containing all required controllers, views and configs based on the description from above.

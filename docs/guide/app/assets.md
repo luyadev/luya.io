@@ -39,13 +39,13 @@ Only when the view renders a page, it will generate `link` and `script` tags for
 
 ### Publish Options
 
-To ensure a minimal footprint and to avoid issues with node packages inside the resource folder, it's recommended to manually select the folders which should be published. E. g. in the LUYA kickstarter project you'll find a `bootstrap` and a `css` folder in the publish options:
+To ensure a minimal footprint and to avoid issues with node packages inside the resource folder, it's recommended to manually select the folders which should be published. E. g. in the LUYA kickstarter project you'll find a `css` folder in the publish options:
 
 ```php
 public $publishOptions = [
     'only' => [
-        'bootstrap/*',
         'css/*',
+        'js/*',
     ]
 ];
 ```

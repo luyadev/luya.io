@@ -10,8 +10,7 @@ In order to fix this, make sure you have the same default language short code in
 ## Composer
 
 + During the installation Composer may ask for your GitHub login credentials. This is normal because Composer needs to get enough API rate-limit to retrieve the dependent package information from GitHub. For more details, please refer to the [Composer documentation](https://getcomposer.org/doc/articles/troubleshooting.md#api-rate-limit-and-oauth-tokens).
-+ When you encounter errors with Composer install/update, make sure you have installed the version **1.0.0** of Composer, in order to update your Composer run `composer self-update`.
-+ As Yii requires the `fxp/composer-asset-plugin` make sure you have at least version `1.4` of the plugin installed, in order to update the Composer asset plugin run `composer global require "fxp/composer-asset-plugin:~1.4"`.
++ When you encounter errors with Composer install/update, make sure you have installed the latest version of Composer 2, in order to update your Composer run `composer self-update`.
 
 ## Admin Module Logout after Login
 
@@ -38,7 +37,7 @@ RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}] # php-fpm support
 
 In order to run LUYA with deployer nicely on a production server, the following components should be installed (we use the most common components Apache2 and MySQL, of course you can run LUYA with other database components and webservers like nginx):
 
-+ PHP 8.0 (PHP 8.1 or higher recommended)
++ PHP 8.2 or higher
 + MySQL 5.5 (MySQL 8.0 or higher recommended)
 + PHP extensions: curl, fileinfo, mbstring, icu, phar, zip
 + Apache modules: mod_rewrite
@@ -66,7 +65,7 @@ If compatibility issues arise with dependencies, you can attempt to alias the `d
 
 ```
 "require": {
-    "luyadev/luya-module-admin": "dev-master as 4.9",
-    "luyadev/luya-module-cms": "dev-master as 4.5"
+    "luyadev/luya-module-admin": "dev-master as 6.0.3",
+    "luyadev/luya-module-cms": "dev-master as 5.1.3"
 }
 ```

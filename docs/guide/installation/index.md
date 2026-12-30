@@ -8,7 +8,7 @@ See the [installation Video on Youtube](https://www.youtube.com/watch?v=Ybq878PM
 
 ## Create Project
 
-After setting up Composer, we execute the Composer command `create-project` to checkout the [luya-kickstarter](https://github.com/luyadev/luya-kickstarter-bootstrap4) application, an **out of the box** LUYA setup to run your website directly. It is recommended to run the `create-project` command directly from your htdocs/webserver folder like this:
+After setting up Composer, we execute the Composer command `create-project` to checkout the [luya-kickstarter](https://github.com/luyadev/luya-kickstarter) application, an **out of the box** LUYA setup to run your website directly. It is recommended to run the `create-project` command directly from your htdocs/webserver folder like this:
 
 ```sh
 composer create-project luyadev/luya-kickstarter:^1.0
@@ -18,23 +18,17 @@ composer create-project luyadev/luya-kickstarter:^1.0
 During the installation you may be asked for the GitHub login credentials. This is normal, because Composer needs to get enough API rate-limit to retrieve the dependent package information from GitHub. For more details, please refer to the [Composer documentation](https://getcomposer.org/doc/articles/troubleshooting.md#api-rate-limit-and-oauth-tokens).
 :::
 
-::: info FXP
-In previous versions the fxp Composer plugin was required `composer global require "fxp/composer-asset-plugin:~1.4"` but this has been replaced with [Asset Packagist](https://asset-packagist.org). If the Asset Packagist is not present in the `composer.json`, you might install the fxp plugin as it is a "legacy" project setup.
-:::
-
 The `create-project` command will create a folder (inside of your current folder, where the `composer create-project` command was executed) named **luya-kickstarter**. 
 
 ## Config
 
-If the Composer installation is done, switch to **configs** folder inside the application and copy the `.dist` template files to original `.php` files.
+The Composer command also creates two files in the **configs** folder, which are not stored in Git: `env.php` from the template `env.php.dist`, and `cookie-key.php` with a random `cookieValidationKey` for this installation. If they are missing, for example after a `git clone`, run:
 
 ```sh
-cp env.php.dist env.php
+composer run-script post-create-project-cmd
 ```
 
-> On Windows use:  `copy env.php.dist env.php`
-
-Now the database connection inside the `configs/config.php` file needs to fit your MySQL servers' configuration. It is recommended to open all config files once to change values and understand the behavior. In order to understand the config files, read more in the [environment configs section](/guide/installation/environments.html).
+Now enter your MySQL database in `configs/env.php`, the template contains an example. Do not enter it in `configs/config.php`, this file is stored in Git. It is recommended to open all config files once to change values and understand the behavior. In order to understand the config files, read more in the [environment configs section](/guide/installation/environments.html).
 
 ## Migrate and Import
 
@@ -42,7 +36,7 @@ After successfully setting up your database connection, you have to reopen your 
 
 Run the migration files with the [migrate console command](/guide/app/console):
 
-> Note: If the migration process failed, try to replace localhost with 127.0.0.1 in the database DNS configuration `(env-local-db.php)` which is located in the  configs folder.
+> Note: If the migration process failed, try to replace localhost with 127.0.0.1 in the database DSN configuration in `configs/env.php`.
 
 ```sh
 ./vendor/bin/luya migrate
@@ -81,19 +75,21 @@ You can now log into the administration interface, e.g. `http://localhost/luya-k
 When you run the LUYA Kickstarter with docker-compose (see the [docker-compose.yml](https://github.com/luyadev/luya-kickstarter/blob/master/docker-compose.yml) for more details) you start the Docker container by using
 
 ```
-docker-compose up
+docker compose up -d
 ```
 
-Afterwards all dependencies will be installed and a webserver including a database is running. You can now run a specially Docker setup command:
+Afterwards all dependencies will be installed and a webserver including a database is running. When MySQL has started, run the migrate, import and setup commands:
 
 ```
-docker-compose exec luya_web setup
-``` 
-
-This will run the migrate, import and setup command with a default user `admin@admin.com` and password `admin`. To run further commands use
-
-```
-docker-compose exec luya_web luya <console_command>
+docker compose exec luya_web ./vendor/bin/luya migrate
+docker compose exec luya_web ./vendor/bin/luya import
+docker compose exec luya_web ./vendor/bin/luya admin/setup
 ```
 
-Since the Docker image is running on port 80, the docker-compose maps the internal [port 80 to your machines port 8080](https://github.com/luyadev/luya-kickstarter/blob/master/docker-compose.yml#L27) so you can now access your website in the browser under `localhost:8080`.
+To run further commands use
+
+```
+docker compose exec luya_web ./vendor/bin/luya <console_command>
+```
+
+Since the Docker image is running on port 80, the docker-compose maps the internal [port 80 to your machines port 8080](https://github.com/luyadev/luya-kickstarter/blob/master/docker-compose.yml) so you can now access your website in the browser under `localhost:8080`.

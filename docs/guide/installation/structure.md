@@ -38,7 +38,7 @@ This is how a standard LUYA kickstarter application hierarchy should look and wh
 
 ## Configuration Files and Config Builder
 
-Config files (e.g. `configs/env-local.php` or `configs/env-prod.php`) return a configuration array.
+The config file `configs/env.php` returns a configuration array.
 
 > Since version 1.0.21 of LUYA core the <class name="luya\Config" /> is used to generate configs (`configs/config.php`):
 
@@ -57,26 +57,29 @@ $config = new Config('myproject', dirname(__DIR__), [
         '@npm'   => '@vendor/npm-asset',
     ],
     'modules' => [
-        'admin' => [
-            'class' => 'luya\admin\Module',
-            'secureLogin' => false, // when enabling secure login, the mail component must be proper configured otherwise the auth token mail will not send.
-            'strongPasswordPolicy' => false, // If enabled, the admin user passwords require strength input with special chars, lower, upper, digits and numbers
-            'interfaceLanguage' => 'en', // Admin interface default language.
-            'autoBootstrapQueue' => true, // Enables the fake cronjob by default, read more about queue/scheduler: https://luya.io/guide/app-queue
-            'logoutOnUserIpChange' => true,
+        'cmsadmin' => [
+            'class' => 'luya\cms\admin\Module',
         ],
         'cms' => [
             'class' => 'luya\cms\frontend\Module',
             'contentCompression' => true,
         ],
-        'cmsadmin' => [
-            'class' => 'luya\cms\admin\Module',
+        'admin' => [
+            'class' => 'luya\admin\Module',
+            'secureLogin' => false, // when enabling secure login, the mail component must be proper configured otherwise the auth token mail will not send.
+            'strongPasswordPolicy' => false, // If enabled, the admin user passwords require strength input with special chars, lower, upper, digits and numbers
+            'interfaceLanguage' => 'en', // Admin interface default language.
+            'autoBootstrapQueue' => true, // Enables the fake cronjob by default, read more about queue/scheduler: https://luya.io/guide/app/queue
+            'logoutOnUserIpChange' => true,
         ],
     ],
     'components' => [
         'db' => [
             'class' => 'yii\db\Connection',
             'charset' => 'utf8',
+        ],
+        'cache' => [
+            'class' => 'yii\caching\FileCache', // required by the CRUD export of the admin
         ],
         'composition' => [
             'hidden' => true, // no languages in your URL (most case for pages which are not multi-lingual)
@@ -124,10 +127,6 @@ $config->env(Config::ENV_PROD, function (Config $config) {
         'schemaCacheDuration' => 0,
     ]);
 
-    $config->component('cache', [
-        'class' => 'yii\caching\FileCache'
-    ]);
-    
     $config->application([
         'ensureSecureConnection' => true, // https://luya.io/guide/app/security
     ]);
@@ -153,6 +152,8 @@ return $config->toArray(\luya\Config::ENV_PROD);
 ```
 
 Generate one private key per installation and environment before serving the first request. Use at least 32 random bytes encoded as text. Put the value in the untracked `configs/env.php` before the final `toArray()` call. Share it only among this installation’s web servers. If you copied an earlier example value, replace it now. Published examples cannot protect cookies.
+
+> Projects created with version 1.2 or newer of the LUYA kickstarter already have their own key in the untracked file `configs/cookie-key.php`.
 
 ## Console and Web
 
