@@ -22,9 +22,10 @@ The `create-project` command will create a folder (inside of your current folder
 
 ## Config
 
-The Composer command also creates two files in the **configs** folder, which are not stored in Git: `env.php` from the template `env.php.dist`, and `cookie-key.php` with a random `cookieValidationKey` for this installation. If they are missing, for example after a `git clone`, run:
+The Composer command also creates two files in the **configs** folder, which are not stored in Git: `env.php` from the template `env.php.dist`, and `cookie-key.php` with a random `cookieValidationKey` for this installation. If they are missing, for example after a `git clone`, run from the project root:
 
 ```sh
+composer install
 composer run-script post-create-project-cmd
 ```
 
